@@ -15,7 +15,7 @@ A biblioteca gráfica usada foi a RAYLIB, mais especificadamente o módulo compl
 
     2 - Para rodar o arquivo criado -> make run;
 
-    3 - Para limpar - make clean.
+    3 - Para limpar -> make clean.
 
 # Introdução do projeto
 
