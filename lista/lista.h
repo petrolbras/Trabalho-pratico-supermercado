@@ -17,6 +17,8 @@ typedef struct {
     int tamanho;
 } estoque;
 
+bool est_init(estoque *l);
+
 bool est_cheio(estoque *l);
 
 bool est_remover(estoque *l, int posicao, produto *val);

@@ -2,21 +2,47 @@
 #include <stdio.h>
 #include <string.h>
 
-bool est_cheio(estoque *l) { return l->tamanho >= MAX_ARMAZEM; }
+bool est_init(estoque *l) {
+    if (l == NULL) {
+        printf("\nLista nao existe!\n");
+        return false;
+    }
+
+    l->tamanho = 0;
+
+    return true;
+}
+
+bool est_cheio(estoque *l) { 
+    if (l == NULL) {
+        printf("\nLista nao existe!\n");
+        return false;
+    }
+    
+    return l->tamanho >= MAX_ARMAZEM; 
+}
 
 bool est_remover(estoque *l, int posicao, produto *val) {
+
+    if (l == NULL || val == NULL) {
+        printf("\nLista ou produto sao nulos!\n");
+        return false;
+    }
+
     if (l->tamanho == 0 || posicao < 0 || posicao >= l->tamanho) {
+        printf("\nNao foi possivel remover o seu produto, lista vazia ou posicao invalida (Menor que 0 ou maior ou igual ao tamanho da lista)!\n");
         return false;
     }
 
     (*val) = l->armazem[posicao];
 
     int i;
+
     for (i = posicao; i < l->tamanho - 1; i++) {
         l->armazem[i] = l->armazem[i + 1];
     }
 
-    printf("o produto: '%s' foi removido", val->nome);
+    printf("\no produto: '%s' foi removido\n", val->nome);
 
     l->tamanho--;
 
@@ -24,29 +50,46 @@ bool est_remover(estoque *l, int posicao, produto *val) {
 }
 
 bool est_insert(estoque *l, produto val, int posicao) {
-    if (est_cheio(l) || posicao > l->tamanho || posicao < 0 || strlen(val.nome) == 0) {
+
+    if (l == NULL) {
+        printf("\nLista ou produto sao nulos!\n");
         return false;
     }
+
+    if (est_cheio(l) || posicao > l->tamanho || posicao < 0 || strlen(val.nome) == 0 || val.id < 0 || val.quantidade < 0 || val.quantidade > MAX_QUANTIDADE_PRODUTO) {
+        printf("\nNao foi possivel inserir o seu produto, houve algum erro!\n");
+        return false;
+    }
+
     int i;
-    for (i = l->tamanho - 1; i > posicao; i--) {
+
+    for (i = l->tamanho - 1; i >= posicao; i--) {
         l->armazem[i + 1] = l->armazem[i];
     }
 
     l->armazem[posicao] = val;
+
     l->tamanho++;
 
     return true;
 }
 
 bool est_buscar(estoque *l, int id) {
-    if (id < 0 || id > l->tamanho - 1) {
+    if (id < 0) {
+        printf("\nId invalido!\n");
+        return false;
+    }
+
+    if (l == NULL) {
+        printf("\nLista nao existe!\n");
         return false;
     }
 
     int i;
+    
     for (i = 0; i < l->tamanho; i++) {
         if (l->armazem[i].id == id) {
-            printf("O produto '%s' foi encontrado na posicao: %d",
+            printf("\nO produto '%s' foi encontrado na posicao: %d\n",
                    l->armazem[i].nome, i);
             return true;
         }
@@ -56,17 +99,28 @@ bool est_buscar(estoque *l, int id) {
 }
 
 bool est_atualizar_quantidade(estoque *l, int id, int quantidade) {
-    if (id < 0 || id > l->tamanho - 1 || quantidade > MAX_QUANTIDADE_PRODUTO ||
+
+    if (l == NULL) {
+        printf("\nLista nao existe!\n");
+        return false;
+    }
+
+    if (id < 0 || quantidade > MAX_QUANTIDADE_PRODUTO ||
         quantidade < 0) {
+        printf("\nNao foi possivel atualizar a quantidade do produto, id invalido ou quantidade invalida (Maior que %d ou menor que 0)!\n", MAX_QUANTIDADE_PRODUTO);
         return false;
     }
 
     int i;
+
     for (i = 0; i < l->tamanho; i++) {
         if (l->armazem[i].id == id) {
+
             l->armazem[i].quantidade = quantidade;
-            printf("Quantidade atualizada do produto: '%s' para %d",
+
+            printf("\nQuantidade atualizada do produto: '%s' para %d\n",
                    l->armazem[i].nome, quantidade);
+
             return true;
         }
     }
@@ -75,7 +129,14 @@ bool est_atualizar_quantidade(estoque *l, int id, int quantidade) {
 }
 
 void imprimir_lista(estoque *l) {
+
+    if (l == NULL) {
+        printf("\nLista nao existe!\n");
+        return;
+    }
+
     int i;
+
     for (i = 0; i < l->tamanho; i++) {
         printf(" [%s: %d] ->", l->armazem[i].nome, l->armazem[i].quantidade);
     }
