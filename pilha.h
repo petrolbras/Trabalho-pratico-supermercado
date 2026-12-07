@@ -1,15 +1,9 @@
 #ifndef PILHA_H
 #define PILHA_H
 #include <stdbool.h>
+#include "lista.h"
 
-#define MAX_NOME 30
 #define MAX_DADOS 30
-
-typedef struct {
-    int quantidade;
-    int id;
-    char nome[MAX_NOME];
-} produto;
 
 typedef struct {
     produto dados[MAX_DADOS];
@@ -27,6 +21,10 @@ bool pilha_topo(devolucoes *a, produto *produto);
 bool pilha_vazio(devolucoes *a);
 
 bool pilha_cheia(devolucoes *a);
+
+bool atualizar_estoque(devolucoes *a, estoque *l);
+
+bool adicionar_devolucao(estoque *l, produto *p);
 
 int pilha_tamanho(devolucoes *a);
 

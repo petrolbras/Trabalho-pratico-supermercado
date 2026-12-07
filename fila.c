@@ -1,6 +1,5 @@
 #include <stdio.h>
 #include "fila.h"
-#include "mercado.h"
 
 bool fila_init(Fila * f){
     if (f == NULL) { 
@@ -23,7 +22,7 @@ bool fila_isfull(Fila *f) {
 
 bool fila_vazia(Fila  *f){
     if (f == NULL) {
-        printf("\nFila nao existe!\n");
+        printf("\nFila nao existe, esta nula!\n");
         return false;
     }
 
@@ -39,6 +38,18 @@ bool fila_enqueue(Fila * f, Cliente * c){
 
     if (fila_isfull(f)) {
         printf("\nFila esta cheia!\n");
+        return false;
+    }
+
+    int tamanho_nome = 0;
+
+    while (tamanho_nome < MAX_NOME &&
+       c->nome[tamanho_nome] != '\0') {
+        tamanho_nome++;
+    }
+
+    if (tamanho_nome == 0 || tamanho_nome == MAX_NOME) {
+        printf("\nNome do cliente invalido!\n");
         return false;
     }
 

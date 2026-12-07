@@ -2,20 +2,16 @@
 #define FILA_H
 
 #include <stdbool.h>
+#include "lista.h"
 
-#define MAX_NOME 20
 #define MAX_PRODUTOS 10
 #define MAX_CLIENTES_FILA 5
 
 typedef struct {
-    int quantidade;
-    int id;
-    char nome[MAX_NOME];
-} produto;
-typedef struct {
     char nome[MAX_NOME];
     produto produtos[MAX_PRODUTOS];
 } Cliente;
+
 typedef struct {
     Cliente clientes[MAX_CLIENTES_FILA];
     int inicio;

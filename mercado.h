@@ -9,6 +9,7 @@
 
 typedef struct {
     bool aberto;
+    bool atendendo;
     Cliente atual;
     Fila fila;
     int id;
@@ -31,5 +32,7 @@ bool caixa_fechado(Caixa *c);
 bool caixa_tem_clientes(Caixa *c);
 
 bool redistribuicao_gulosa_caixas(mercado *m);
+
+bool finalizar_atendimento(Caixa *c);
 
 #endif

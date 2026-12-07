@@ -17,39 +17,45 @@ bool mercado_init(mercado *m) {
 
     for (i = 0; i < MAX_CAIXAS; i++) {
 
+        m->caixas[i].atendendo = false;
         m->caixas[i].aberto = false;
-        
-        m->caixas[i].atual.nome[0] = '\0';
-        
-        fila_init(&m->caixas[i].fila);
-        
+        m->caixas[i].atual = (Cliente) {0};
         m->caixas[i].id = i + 1;
+    
+        fila_init(&m->caixas[i].fila);
     }
 
     // zera os clientes e inicializa o vetor de clientes
 
     for (i = 0; i < MAX_CAIXAS; i++) {
         for (j = 0; j < MAX_CLIENTES_FILA; j++) {
-            m->caixas[i].fila.clientes[j].nome[0] = '\0';
+            m->caixas[i].fila.clientes[j] = (Cliente){0};
         }
     }
+
+    printf("\nMercado inicializado com sucesso!\n");
 
     return true;
 }
 
 bool fechar_caixa(Caixa *c) {
-
     if (c == NULL) {
         printf("\nCaixa nao existe!\n");
         return false;
     }
 
-    if (c->aberto) {
-        c->aberto = false;
-        return true;
+    if (!c->aberto) {
+        printf("\no caixa ja esta fechado!\n");
+        return false;
     }
 
-    return false;
+    if (c->atendendo) {
+        printf("\nnao e possivel fechar o caixa durante um atendimento!\n");
+        return false;
+    }
+
+    c->aberto = false;
+    return true;
 }
 
 bool abrir_caixa(Caixa *c) {
@@ -94,15 +100,37 @@ bool atender_caixa(Caixa *c) {
         return false;
     }
 
-    if (!c->aberto) {
+    if (!c->aberto || c->atendendo) {
+        printf("\nNao e possivel atender o caixa, ele esta fechado ou ja esta atendendo!\n");
         return false;
     }
 
     // atende o cliente, removendo-o da fila e salvando c->atual graças a atribuicao de fila_dequeue
 
     if (!fila_dequeue(&c->fila, &c->atual)) {
+        printf("\nNao ha clientes na fila para atender!\n");
         return false;
     }
+
+    c->atendendo = true;
+
+    return true;
+}
+
+bool finalizar_atendimento(Caixa *c) {
+
+    if (c == NULL) {
+        printf("\nCaixa nao existe!\n");
+        return false;
+    }
+
+    if (!c->atendendo) {
+        printf("\nNao ha atendimento em andamento para finalizar!\n");
+        return false;
+    }
+
+    c->atual = (Cliente){0};
+    c->atendendo = false;
 
     return true;
 }
@@ -128,7 +156,12 @@ bool redistribuicao_gulosa_caixas(mercado *c) {
         }
     }
 
-    if (clientes_mover == 0 || clientes_mover > vagas_disponiveis || clientes_mover > MAX_AUX) {
+    if (clientes_mover == 0) {
+        printf("\nNao ha clientes para redistribuir!\n");
+        return true;
+    }
+
+    if (clientes_mover > vagas_disponiveis || clientes_mover > MAX_AUX) {
         printf("\nNao ha clientes para redistribuir ou nao ha vagas disponiveis nos caixas atuais!\n");
         return false;
     }
