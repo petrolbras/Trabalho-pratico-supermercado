@@ -103,6 +103,8 @@ Gerencia o conjunto de N caixas e a redistribuição gulosa de X clientes proven
 
 Operações:
 
+    mercado_init -> O(n^2) -> faz duas iterações uma em cima da outra em uma das horas, então tomamos ela como a operação preponderante.
+
     fechar_caixa -> O(1) - Apenas faz uma atribuição.
 
     abrir_caixa -> O(1) - Apenas faz uma atribuição.
