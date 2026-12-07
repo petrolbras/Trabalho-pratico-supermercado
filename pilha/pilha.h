@@ -1,6 +1,6 @@
 #ifndef PILHA_H
 #define PILHA_H
-#include "stdbool.h"
+#include <stdbool.h>
 
 #define MAX_NOME 30
 #define MAX_DADOS 30
