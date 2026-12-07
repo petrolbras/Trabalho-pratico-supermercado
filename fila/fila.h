@@ -6,7 +6,6 @@
 #define MAX_NOME 20
 #define MAX_PRODUTOS 10
 #define MAX_CLIENTES_FILA 5
-#define MAX_AUX 20
 
 typedef struct {
     int quantidade;
