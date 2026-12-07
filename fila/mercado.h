@@ -5,6 +5,7 @@
 #include <stdbool.h>
 
 #define MAX_CAIXAS 10
+#define MAX_AUX (MAX_CLIENTES_FILA * MAX_CAIXAS)
 
 typedef struct {
     bool aberto;

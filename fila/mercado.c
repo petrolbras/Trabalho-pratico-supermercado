@@ -5,19 +5,45 @@
 #include "fila.h"
 
 bool mercado_init(mercado *m) {
-    int i;
+
+    if (m == NULL) {
+        printf("\nMercado nao existe!\n");
+        return false;
+    }
+
+    int i, j;
+
+    // inicializa deixando cada caixa fechado, com o nome do cliente atual vazio, a fila inicializada e o id do caixa correto
 
     for (i = 0; i < MAX_CAIXAS; i++) {
+
         m->caixas[i].aberto = false;
+        
         m->caixas[i].atual.nome[0] = '\0';
+        
         fila_init(&m->caixas[i].fila);
+        
         m->caixas[i].id = i + 1;
+    }
+
+    // zera os clientes e inicializa o vetor de clientes
+
+    for (i = 0; i < MAX_CAIXAS; i++) {
+        for (j = 0; j < MAX_CLIENTES_FILA; j++) {
+            m->caixas[i].fila.clientes[j].nome[0] = '\0';
+        }
     }
 
     return true;
 }
 
 bool fechar_caixa(Caixa *c) {
+
+    if (c == NULL) {
+        printf("\nCaixa nao existe!\n");
+        return false;
+    }
+
     if (c->aberto) {
         c->aberto = false;
         return true;
@@ -27,6 +53,12 @@ bool fechar_caixa(Caixa *c) {
 }
 
 bool abrir_caixa(Caixa *c) {
+
+    if (c == NULL) {
+        printf("\nCaixa nao existe!\n");
+        return false;
+    }
+
     if (!c->aberto) {
         c->aberto = true;
         return true;
@@ -36,14 +68,32 @@ bool abrir_caixa(Caixa *c) {
 }
 
 bool caixa_fechado(Caixa *c) {
+
+    if (c == NULL) {
+        printf("\nCaixa nao existe!\n");
+        return false;
+    }
+
     return !c->aberto;
 }
 
 bool caixa_tem_clientes(Caixa *c) {
+
+    if (c == NULL) {
+        printf("\nCaixa nao existe!\n");
+        return false;
+    }
+
     return c->fila.tamanho > 0;
 }
 
 bool atender_caixa(Caixa *c) {
+
+    if (c == NULL) {
+        printf("\nCaixa nao existe!\n");
+        return false;
+    }
+
     if (!c->aberto) {
         return false;
     }
@@ -54,45 +104,55 @@ bool atender_caixa(Caixa *c) {
         return false;
     }
 
-    // atende o cliente zerando todos os produtos que ele estava segurando
-
-    // int i;
-    // for (i = 0; i < MAX_PRODUTOS; i++) {
-        // c->atual.produtos->nome[i] = '\0';
-    // }
-
-    // c->atual.produtos->quantidade = 0;
-
     return true;
 }
 
 bool redistribuicao_gulosa_caixas(mercado *c) {
-    int i, j;
 
-    Cliente *aux[MAX_AUX];
-
-    for (i = 0; i < MAX_AUX; i++) {
-        aux[i] = NULL;
+    if (c == NULL) {
+        printf("\nMercado nao existe!\n");
+        return false;
     }
 
-    // traz os clientes do caixa chamado pela funcao caso ele esteja fechado e se tiver clientes, claro. E coloca eles num vetor auxiliar aux
+    int i;
+    int vagas_disponiveis = 0;
+    int clientes_mover = 0;
+
+    // aqui é feito uma checagem pra saber quantos clientes precisam sair dos caixas fechados, e quantas vagas livres existem nos caixas que estao abertos.
 
     for (i = 0; i < MAX_CAIXAS; i++) {
-        if (caixa_tem_clientes(&c->caixas[i]) && caixa_fechado(&c->caixas[i])) {
-            for (j = 0; j < MAX_CLIENTES_FILA; j++) {
-                if (c->caixas[i].fila.clientes[j].nome[0] != '\0') {
-                    aux[j] = &c->caixas[i].fila.clientes[j];
-                    fila_dequeue(&c->caixas[i].fila, &c->caixas[i].fila.clientes[j]);
-                }
-            }
+        if (caixa_fechado(&c->caixas[i])) {
+            clientes_mover += fila_tamanho(&c->caixas[i].fila);
+        } else {
+            vagas_disponiveis += (MAX_CLIENTES_FILA - fila_tamanho(&c->caixas[i].fila));
         }
     }
 
+    if (clientes_mover == 0 || clientes_mover > vagas_disponiveis || clientes_mover > MAX_AUX) {
+        printf("\nNao ha clientes para redistribuir ou nao ha vagas disponiveis nos caixas atuais!\n");
+        return false;
+    }
+
+    Cliente aux[MAX_AUX];
     int qntd_aux = 0;
 
-    for (i = 0; i < MAX_AUX; i++) {
-        if (aux[i] != NULL) {
-            qntd_aux++;
+    // traz os clientes do caixa caso ele esteja fechado e se tiver clientes, claro. E coloca eles num vetor auxiliar aux através da dequeue, que descobre quem foi tirado da fila na ordem.
+
+    for (i = 0; i < MAX_CAIXAS; i++) {
+        if (caixa_tem_clientes(&c->caixas[i]) && caixa_fechado(&c->caixas[i])) {
+            while (!fila_vazia(&c->caixas[i].fila)) {
+                if (qntd_aux >= MAX_AUX) {
+                    printf("\nNao ha mais espaco no vetor auxiliar!\n");
+                    return false;
+                }
+
+                if (!(fila_dequeue(&c->caixas[i].fila, &aux[qntd_aux]))) {
+                    printf("\nNao foi possivel remover o cliente da fila do caixa %d!\n", c->caixas[i].id);
+                    return false;
+                }
+
+                qntd_aux++;
+            }
         }
     }
 
@@ -115,7 +175,7 @@ bool redistribuicao_gulosa_caixas(mercado *c) {
                 continue;
             }
 
-            if (mais_vazio == NULL || candidato->fila.tamanho < mais_vazio->fila.tamanho) {
+            if (mais_vazio == NULL || fila_tamanho(&candidato->fila) < fila_tamanho(&mais_vazio->fila)) {
                 mais_vazio = candidato;
             }
         }
@@ -126,7 +186,8 @@ bool redistribuicao_gulosa_caixas(mercado *c) {
 
         // redistribui os clientes do vetor aux para o caixa mais vazio na iteracao atual do while
 
-        if (!fila_enqueue(&mais_vazio->fila, aux[proximo])) {
+        if (!fila_enqueue(&mais_vazio->fila, &aux[proximo])) {
+            printf("\nNao foi possivel redistribuir o cliente '%s' para o caixa %d!\n", aux[proximo].nome, mais_vazio->id);
             return false;
         }
 
