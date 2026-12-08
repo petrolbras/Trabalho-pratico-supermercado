@@ -1,21 +1,8 @@
 #ifndef LISTA_H
 #define LISTA_H
+
 #include <stdbool.h>
-
-#define MAX_NOME 30
-#define MAX_ARMAZEM 30
-#define MAX_QUANTIDADE_PRODUTO 99
-
-typedef struct {
-    int quantidade;
-    int id;
-    char nome[MAX_NOME];
-} produto;
-
-typedef struct {
-    produto armazem[MAX_ARMAZEM];
-    int tamanho;
-} estoque;
+#include "types.h"
 
 bool est_init(estoque *l);
 

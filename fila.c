@@ -43,12 +43,12 @@ bool fila_enqueue(Fila * f, Cliente * c){
 
     int tamanho_nome = 0;
 
-    while (tamanho_nome < MAX_NOME &&
+    while (tamanho_nome < MAX_NOME_CLIENTE &&
        c->nome[tamanho_nome] != '\0') {
         tamanho_nome++;
     }
 
-    if (tamanho_nome == 0 || tamanho_nome == MAX_NOME) {
+    if (tamanho_nome == 0 || tamanho_nome == MAX_NOME_CLIENTE) {
         printf("\nNome do cliente invalido!\n");
         return false;
     }

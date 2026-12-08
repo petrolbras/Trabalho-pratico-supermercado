@@ -11,16 +11,16 @@ bool adicionar_devolucao(estoque *e, produto *p) {
 
     int tamanho_nome = 0;
 
-    while (tamanho_nome < MAX_NOME) {
+    while (tamanho_nome < MAX_NOME_CLIENTE) {
         tamanho_nome++;
     }
 
-    if (tamanho_nome == 0 || tamanho_nome == MAX_NOME) {
+    if (tamanho_nome == 0 || tamanho_nome == MAX_NOME_CLIENTE) {
         printf("\nNome do produto invalido!\n");
         return false;
     }
     
-    if (e->tamanho < 0 || e->tamanho > MAX_ARMAZEM || p->quantidade <= 0 || p->quantidade > MAX_QUANTIDADE_PRODUTO || p->id < 0 || p->nome[0] == '\0') {
+    if (e->tamanho < 0 || e->tamanho > MAX_ARMAZEM || p->quantidade <= 0 || p->quantidade > MAX_QUANTIDADE_PRODUTO_ARMAZEM || p->id < 0 || p->nome[0] == '\0') {
         printf("\nNao foi possivel adicionar o produto '%s' ao estoque, houve algum erro!\n", p->nome);
         return false;
     }
@@ -31,7 +31,7 @@ bool adicionar_devolucao(estoque *e, produto *p) {
         if (e->armazem[i].id == p->id) {
             int quantidade_atual = e->armazem[i].quantidade;
 
-            if (quantidade_atual <= 0 || quantidade_atual > MAX_QUANTIDADE_PRODUTO || p->quantidade > MAX_QUANTIDADE_PRODUTO - quantidade_atual) {
+            if (quantidade_atual <= 0 || quantidade_atual > MAX_QUANTIDADE_PRODUTO_ARMAZEM || p->quantidade > MAX_QUANTIDADE_PRODUTO_ARMAZEM - quantidade_atual) {
                 printf("\nNao foi possivel adicionar o produto '%s' ao estoque, quantidade invalida!\n", p->nome);
                 return false;
             }
@@ -79,7 +79,7 @@ bool pilha_cheia(devolucoes *a) {
         return false;
     }
 
-    return a->top == MAX_DADOS - 1; 
+    return a->top == MAX_DEVOLUCOES - 1; 
 }
 
 bool pilha_topo(devolucoes *a, produto *p) {
@@ -88,7 +88,7 @@ bool pilha_topo(devolucoes *a, produto *p) {
         return false;
     }
 
-    if (a->top < -1 || a->top >= MAX_DADOS) {
+    if (a->top < -1 || a->top >= MAX_DEVOLUCOES) {
         printf("\nA pilha possui tamanho invalido!\n");
         return false;
     }
@@ -116,16 +116,16 @@ bool pilha_push(devolucoes *a, produto *p) {
 
     int tamanho_nome = 0;
 
-    while (tamanho_nome < MAX_NOME) {
+    while (tamanho_nome < MAX_NOME_CLIENTE) {
         tamanho_nome++;
     }
 
-    if (tamanho_nome == 0 || tamanho_nome == MAX_NOME) {
+    if (tamanho_nome == 0 || tamanho_nome == MAX_NOME_CLIENTE) {
         printf("\nNome do produto invalido!\n");
         return false;
     }
 
-    if (p->quantidade > MAX_QUANTIDADE_PRODUTO ||p->quantidade <= 0 || p->id < 0 || p->nome[0] == '\0' || a->top < -1 || a->top >= MAX_DADOS) {
+    if (p->quantidade > MAX_QUANTIDADE_PRODUTO_ARMAZEM ||p->quantidade <= 0 || p->id < 0 || p->nome[0] == '\0' || a->top < -1 || a->top >= MAX_DEVOLUCOES) {
         printf("\nnao foi possivel adicionar o produto '%s' a pilha, houve algum erro!\n", p->nome);
         return false;
     }
@@ -143,7 +143,7 @@ bool pilha_pop(devolucoes *a, produto *p) {
         return false;
     }
 
-    if (a->top < -1 || a->top >= MAX_DADOS) {
+    if (a->top < -1 || a->top >= MAX_DEVOLUCOES) {
         printf("\nA pilha possui tamanho invalido!\n");
         return false;
     }
@@ -168,7 +168,7 @@ bool atualizar_estoque(devolucoes *a, estoque *l) {
         return false;
     }
 
-    if (l->tamanho < 0 || l->tamanho > MAX_ARMAZEM || a->top < -1 || a->top >= MAX_DADOS) {
+    if (l->tamanho < 0 || l->tamanho > MAX_ARMAZEM || a->top < -1 || a->top >= MAX_DEVOLUCOES) {
         printf("\nO estoque ou a pilha possuem tamanho invalido!\n");
         return false;
     }
@@ -203,7 +203,7 @@ void imprimir_pilha(devolucoes *a) {
         return;
     }
 
-    if (a->top < -1 || a->top >= MAX_DADOS) {
+    if (a->top < -1 || a->top >= MAX_DEVOLUCOES) {
         printf("\nIndice do topo da pilha invalido!\n");
         return;
     }

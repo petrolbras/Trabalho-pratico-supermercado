@@ -2,22 +2,7 @@
 #define FILA_H
 
 #include <stdbool.h>
-#include "lista.h"
-
-#define MAX_PRODUTOS 10
-#define MAX_CLIENTES_FILA 5
-
-typedef struct {
-    char nome[MAX_NOME];
-    produto produtos[MAX_PRODUTOS];
-} Cliente;
-
-typedef struct {
-    Cliente clientes[MAX_CLIENTES_FILA];
-    int inicio;
-    int fim;
-    int tamanho;
-} Fila;
+#include "types.h"
 
 bool fila_init(Fila *f);
 

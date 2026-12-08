@@ -1,14 +1,8 @@
 #ifndef PILHA_H
 #define PILHA_H
+
 #include <stdbool.h>
-#include "lista.h"
-
-#define MAX_DADOS 30
-
-typedef struct {
-    produto dados[MAX_DADOS];
-    int top;
-} devolucoes;
+#include "types.h"
 
 bool pilha_init(devolucoes *a);
 

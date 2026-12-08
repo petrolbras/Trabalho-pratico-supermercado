@@ -56,7 +56,7 @@ bool est_insert(estoque *l, produto val, int posicao) {
         return false;
     }
 
-    if (posicao < 0 || posicao > l->tamanho || val.id < 0 || val.quantidade <= 0 || val.quantidade > MAX_QUANTIDADE_PRODUTO || val.nome[0] == '\0') {
+    if (posicao < 0 || posicao > l->tamanho || val.id < 0 || val.quantidade <= 0 || val.quantidade > MAX_QUANTIDADE_PRODUTO_ARMAZEM || val.nome[0] == '\0') {
         printf("\nProduto ou posicao invalida!\n");
 
         return false;
@@ -66,12 +66,12 @@ bool est_insert(estoque *l, produto val, int posicao) {
 
     int tamanho_nome = 0;
 
-    while (tamanho_nome < MAX_NOME &&
+    while (tamanho_nome < MAX_NOME_CLIENTE &&
         val.nome[tamanho_nome] != '\0') {
         tamanho_nome++;
     }
 
-    if (tamanho_nome == 0 || tamanho_nome == MAX_NOME) {
+    if (tamanho_nome == 0 || tamanho_nome == MAX_NOME_CLIENTE) {
         printf("\nNome do produto invalido!\n");
         return false;
     }
@@ -127,8 +127,8 @@ bool est_atualizar_quantidade(estoque *l, int id, int quantidade) {
         return false;
     }
 
-    if (id < 0 || quantidade > MAX_QUANTIDADE_PRODUTO || quantidade <= 0) {
-        printf("\nNao foi possivel atualizar a quantidade do produto, id invalido ou quantidade invalida (Maior que %d ou menor que 0)!\n", MAX_QUANTIDADE_PRODUTO);
+    if (id < 0 || quantidade > MAX_QUANTIDADE_PRODUTO_ARMAZEM || quantidade <= 0) {
+        printf("\nNao foi possivel atualizar a quantidade do produto, id invalido ou quantidade invalida (Maior que %d ou menor que 0)!\n", MAX_QUANTIDADE_PRODUTO_ARMAZEM);
         return false;
     }
 
