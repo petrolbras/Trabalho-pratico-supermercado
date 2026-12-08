@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include "fila.h"
+#include <string.h>
 
 bool fila_init(Fila * f){
     if (f == NULL) { 
@@ -43,8 +44,7 @@ bool fila_enqueue(Fila * f, Cliente * c){
 
     int tamanho_nome = 0;
 
-    while (tamanho_nome < MAX_NOME_CLIENTE &&
-       c->nome[tamanho_nome] != '\0') {
+    while (tamanho_nome < MAX_NOME_CLIENTE && tamanho_nome < strlen(c->nome)) {
         tamanho_nome++;
     }
 

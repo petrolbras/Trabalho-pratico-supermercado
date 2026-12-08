@@ -11,7 +11,7 @@ bool adicionar_devolucao(estoque *e, produto *p) {
 
     int tamanho_nome = 0;
 
-    while (tamanho_nome < MAX_NOME_CLIENTE) {
+    while (tamanho_nome < strlen(p->nome) && tamanho_nome < MAX_NOME_CLIENTE) {
         tamanho_nome++;
     }
 
@@ -31,7 +31,7 @@ bool adicionar_devolucao(estoque *e, produto *p) {
         if (e->armazem[i].id == p->id) {
             int quantidade_atual = e->armazem[i].quantidade;
 
-            if (quantidade_atual <= 0 || quantidade_atual > MAX_QUANTIDADE_PRODUTO_ARMAZEM || p->quantidade > MAX_QUANTIDADE_PRODUTO_ARMAZEM - quantidade_atual) {
+            if (quantidade_atual < 0 || quantidade_atual > MAX_QUANTIDADE_PRODUTO_ARMAZEM || p->quantidade > MAX_QUANTIDADE_PRODUTO_ARMAZEM - quantidade_atual) {
                 printf("\nNao foi possivel adicionar o produto '%s' ao estoque, quantidade invalida!\n", p->nome);
                 return false;
             }
@@ -116,7 +116,7 @@ bool pilha_push(devolucoes *a, produto *p) {
 
     int tamanho_nome = 0;
 
-    while (tamanho_nome < MAX_NOME_CLIENTE) {
+    while (tamanho_nome < strlen(p->nome) && tamanho_nome < MAX_NOME_CLIENTE) {
         tamanho_nome++;
     }
 
@@ -177,6 +177,7 @@ bool atualizar_estoque(devolucoes *a, estoque *l) {
 
         // é uma operação bem sucedida pois não há devoluções a serem transferidas para o estoque, então tem nada pra fazer.
 
+        printf("\nNao ha devolucoes a serem transferidas para o estoque!\n");
         return true;
     }
 

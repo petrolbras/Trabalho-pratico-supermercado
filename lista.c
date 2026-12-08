@@ -66,8 +66,7 @@ bool est_insert(estoque *l, produto val, int posicao) {
 
     int tamanho_nome = 0;
 
-    while (tamanho_nome < MAX_NOME_CLIENTE &&
-        val.nome[tamanho_nome] != '\0') {
+    while (tamanho_nome < MAX_NOME_CLIENTE && tamanho_nome < strlen(val.nome)) {
         tamanho_nome++;
     }
 
