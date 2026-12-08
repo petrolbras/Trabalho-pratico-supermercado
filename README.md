@@ -6,11 +6,6 @@ A biblioteca gráfica usada foi a RAYLIB, mais especificadamente o módulo compl
 
 ## Para instalar o programa siga estes passos:
 
-    1 - ...
-
-
-## Para compilar e rodar via terminal:
-
     1 - Para compilar os arquivos base -> make;
 
     2 - Para rodar o arquivo criado -> make run;
@@ -121,3 +116,4 @@ Operações:
         3. Redistribuição gulosa -> O(n * x) - Aqui é multiplicação pois é tem um for completo para cada while, independente de ser posição vazia ou não.
 
     Portanto, a redistribuição gulosa tem, simplificando, O(N * X) quando há clientes para redistribuir, e é O(n) se não tiver
+
