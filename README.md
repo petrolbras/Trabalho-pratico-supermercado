@@ -117,3 +117,18 @@ Operações:
 
     Portanto, a redistribuição gulosa tem, simplificando, O(N * X) quando há clientes para redistribuir, e é O(n) se não tiver
 
+# O que cada integrante fez
+
+Pietro Gouvêa Reple: Contribuição quase que integral na produção do código, pesquisei exemplos de códigos correlatos em todas as revisões bibliográficas, revisei textos de outros membros para a revisão bibliográfica (diversos), fiz os protótipos das funções e suas respectivas entradas e saídas e cheguei a fazer um dos exemplos à mão (mais precisamente da primeira revisão). Além de ter guiado a inteligência artificial copilot para a implementação da interface gráfica
+
+Enzo Yamashita: Na primeira revisão bibliografia realizei pesquisas base para o trabalho incluindo listas, pilhas e filas, escrevendo sobre os temas, além de ir atrás das funções e seus custos, ajudei levemente na organização em alguns trechos, já na segunda revisão fiz a pesquisa mais pesquisas sobre o projeto, entretanto mais aprofundadas, escrevi sobre um dos códigos relacionados e outras pequenas ajudas em organização e formação, já na terceira acabei por enviar pesquisar para meu grupo, ajudei na divisão de tarefas e peguei pra tentar entender melhor o assunto, já no código geral ajudei de forma mais teórica dando ideias de estruturas e formas de fazer certos trechos
+
+Patrícia Nicodemos: Durante todas as etapas do projeto, fez a parte de explicar/compreender o problema, fez uma parte da tabela de aplicação prática e o tópico que mudou durante a entrega.
+Contribuiu  com as revisões bibliográficas e na formatação de referências. 
+Pesquisou artigos e vídeos que poderiam ajudar no projeto, e por fim fez a interface gráfica do projeto junto a Analice.
+
+Analice Jacinto: Na revisão bibliográfica 1, eu realizei algumas pesquisas para realização do trabalho geral; cuidei da formatação do texto, tabela, parágrafos, linhas, estrutura e formatação ABNT, formatação das referências; ajudei a organizar e planejar o trabalho, além de dividir as tarefas da revisão bibliográfica com o grupo; e revisei os textos, estruturei as pesquisas para o formato de trabalho. Na revisão bibliográfica 2, fiz o desenvolvimento 3, exceto o 3.1; e direcionei o grupo, formatei todas as referências, formatei o trabalho todo e dei suporte pro grupo. Na revisão bibliográfica 3, juntei todos os arquivos e os organizei, revisei e formatei tudo em ABNT, revisei os textos, imagens e tabelas, analisei um dos códigos correlatos, desenvolvi ideias para a partes de filas, fiz a pesquisa aprofundada de filas, em foco no conceito e operações, depois dicionei a pesquisa de custos que o Enzo havia realizado, interligando as operações com seus respectivos custos. Por fim, contribui com a ideia da utilização da fila circular no código e contribui no desenvolvimento do mercado.c. Eu também testei o código e revisei ele, além de elaborar o design da interface gráfica junto com a Patrícia.
+
+Arthur Eliezer: Fez os designs de todas as revisões bibliográficas exceto a primeira, além de contribuir no desenvolvimento da seção "O que mudou desde a entrega anterior" da revisão bibliográfica 2.
+
+

@@ -1,31 +1,17 @@
-FLAGS = -Wall -Wextra
+BUILD_DIR ?= build
+BUILD_TYPE ?= Release
+CMAKE ?= cmake
 
-PROGRAM = teste
+.PHONY: all build run clean
 
-OBJETOS = main.o fila.o mercado.o pilha.o lista.o
+all: build
 
-all: $(PROGRAM)
+build:
+	$(CMAKE) -S . -B $(BUILD_DIR) -DCMAKE_BUILD_TYPE=$(BUILD_TYPE)
+	$(CMAKE) --build $(BUILD_DIR) --config $(BUILD_TYPE)
 
-$(PROGRAM): $(OBJETOS)
-	gcc $(FLAGS) $(OBJETOS) -o teste
-
-main.o: main.c fila.h mercado.h pilha.h lista.h types.h
-	gcc $(FLAGS) -c main.c
-
-fila.o: fila.c fila.h lista.h types.h
-	gcc $(FLAGS) -c fila.c
-
-mercado.o: mercado.c mercado.h fila.h lista.h types.h
-	gcc $(FLAGS) -c mercado.c
-
-pilha.o: pilha.c pilha.h lista.h types.h
-	gcc $(FLAGS) -c pilha.c
-
-lista.o: lista.c lista.h types.h
-	gcc $(FLAGS) -c lista.c
+run: build
+	./$(BUILD_DIR)/bin/supermercado
 
 clean:
-	rm -f $(OBJETOS) $(PROGRAM)
-
-run: $(PROGRAM)
-	./$(PROGRAM)
+	$(CMAKE) -E rm -rf $(BUILD_DIR)

@@ -18,7 +18,7 @@
 
 // variáveis mercado
 
-#define MAX_CAIXAS 10
+#define MAX_CAIXAS 15
 #define MAX_AUX (MAX_CLIENTES_FILA * MAX_CAIXAS)
 
 typedef struct {
@@ -30,6 +30,7 @@ typedef struct {
 typedef struct {
     char nome[MAX_NOME_CLIENTE];
     produto produtos[MAX_PRODUTOS_CLIENTES];
+    int quantidade_produtos;
 } Cliente;
 
 typedef struct {
